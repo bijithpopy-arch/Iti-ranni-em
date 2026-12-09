@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Government I.T.I. Ranni | NCVT Vocational Training • Pathanamthitta</title>
-  <meta name="description" content="Official Digital Portal of Government Industrial Training Institute (I.T.I.) Ranni, Pathanamthitta, Kerala. NCVT 2-Year Engineering Trades: Electronics Mechanic (E MECH) & Draughtsman Civil (D/Civil)." />
+  <title>Government I.T.I. Ranni — Electronics Mechanic (E MECH) | NCVT Kerala</title>
+  <meta name="description" content="Official Digital Portal of Electronics Mechanic (E MECH) Trade at Government Industrial Training Institute (I.T.I.) Ranni, Pathanamthitta, Kerala. NCVT 2-Year Engineering Trade with Interactive 3D Electronics Lab." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -19,9 +20,8 @@
             mono: ['JetBrains Mono', 'monospace']
           },
           colors: {
-            navy: { 50: '#f0f4fa', 100: '#dce6f5', 700: '#1e3a8a', 800: '#172554', 900: '#0f172a', 950: '#080d1a' },
-            emech: { 50: '#ecfeff', 100: '#cffafe', 600: '#0284c7', 700: '#0369a1' },
-            dcivil: { 50: '#fffbeb', 100: '#fef3c7', 600: '#d97706', 700: '#b45309' },
+            navy: { 50: '#f0f4fa', 100: '#dce6f5', 700: '#1e3a8a', 800: '#172554', 900: '#0f172a', 950: '#070b14' },
+            emech: { 50: '#ecfeff', 100: '#cffafe', 500: '#06b6d4', 600: '#0284c7', 700: '#0369a1' },
             surface: '#f8fafc'
           }
         }
@@ -30,24 +30,25 @@
   </script>
   <style>
     body { font-family: 'Inter', 'Noto Sans Malayalam', sans-serif; color: #0f172a; }
-    .hero-grid {
-      background-color: #0b132b;
+    .pcb-hero {
+      background-color: #060b19;
       background-image:
-        radial-gradient(circle at 82% 20%, rgba(14, 165, 233, 0.22), transparent 42%),
-        radial-gradient(circle at 18% 85%, rgba(217, 119, 6, 0.16), transparent 40%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-      background-size: auto, auto, 32px 32px, 32px 32px;
+        radial-gradient(circle at 78% 24%, rgba(6, 182, 212, 0.24), transparent 44%),
+        radial-gradient(circle at 20% 82%, rgba(16, 185, 129, 0.16), transparent 42%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+      background-size: auto, auto, 28px 28px, 28px 28px;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.06);
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.22);
     }
+    #three-stage canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; }
     @media print { .no-print { display: none !important; } }
   </style>
 </head>
-<body class="bg-surface antialiased selection:bg-sky-600 selection:text-white">
+<body class="bg-surface antialiased selection:bg-sky-500 selection:text-white">
 
   <!-- TOP GOVERNMENT STRIP -->
   <div class="bg-navy-950 text-slate-300 text-[11px] border-b border-slate-800">
@@ -69,32 +70,33 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#overview" class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center font-display font-extrabold text-sm tracking-tight shrink-0 shadow-xs">
-          ITI
+        <div class="w-10 h-10 rounded-xl bg-navy-900 text-cyan-400 flex items-center justify-center font-mono font-bold text-xs tracking-tight shrink-0 border border-cyan-500/30">
+          E-MECH
         </div>
         <div class="truncate">
           <div data-i18n="brand_title" class="font-display font-extrabold text-base sm:text-lg text-navy-900 leading-tight truncate">
             Government I.T.I. Ranni
           </div>
-          <div data-i18n="brand_sub" class="text-[11px] font-semibold text-slate-500 truncate">
-            Pathanamthitta District • E MECH &amp; D/Civil
+          <div data-i18n="brand_sub" class="text-[11px] font-semibold text-sky-700 truncate">
+            Department of Electronics Mechanic (NCVT CTS)
           </div>
         </div>
       </a>
 
       <nav class="hidden lg:flex items-center gap-1 text-[13px] font-semibold text-slate-700 no-print">
         <a href="#overview" data-i18n="nav_overview" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-900">Overview</a>
-        <a href="#trades" data-i18n="nav_trades" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-900">Trades</a>
-        <a href="#labs" data-i18n="nav_labs" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-900">Interactive Tools</a>
+        <a href="#lab3d" data-i18n="nav_3d" class="px-3 py-2 rounded-lg text-sky-700 bg-sky-50 hover:bg-sky-100 font-bold">3D Electronics Lab</a>
+        <a href="#syllabus" data-i18n="nav_syllabus" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-900">1st & 2nd Year</a>
+        <a href="#calculators" data-i18n="nav_calc" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-900">Circuit Tools</a>
         <a href="#admissions" data-i18n="nav_admissions" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-900">Admissions</a>
         <a href="#notices" data-i18n="nav_notices" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-900">Notices</a>
         <a href="#contact" data-i18n="nav_contact" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-navy-900">Contact</a>
       </nav>
 
       <div class="flex items-center gap-2 no-print">
-        <a href="#notices" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <span data-i18n="btn_live_circulars">Live Circulars</span>
+        <a href="#lab3d" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-cyan-300 text-xs font-bold transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span>Launch 3D Lab</span>
         </a>
         <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden p-2 rounded-lg border border-slate-200 text-navy-900 hover:bg-slate-100">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -106,8 +108,9 @@
 
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1 shadow-lg no-print">
       <a href="#overview" onclick="closeMobileMenu()" data-i18n="nav_overview" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Overview</a>
-      <a href="#trades" onclick="closeMobileMenu()" data-i18n="nav_trades" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Trades</a>
-      <a href="#labs" onclick="closeMobileMenu()" data-i18n="nav_labs" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Interactive Tools</a>
+      <a href="#lab3d" onclick="closeMobileMenu()" data-i18n="nav_3d" class="block px-3 py-2 rounded-lg text-sm font-bold text-sky-700 bg-sky-50">3D Electronics Lab</a>
+      <a href="#syllabus" onclick="closeMobileMenu()" data-i18n="nav_syllabus" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">1st & 2nd Year</a>
+      <a href="#calculators" onclick="closeMobileMenu()" data-i18n="nav_calc" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Circuit Tools</a>
       <a href="#admissions" onclick="closeMobileMenu()" data-i18n="nav_admissions" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Admissions</a>
       <a href="#notices" onclick="closeMobileMenu()" data-i18n="nav_notices" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Notices</a>
       <a href="#contact" onclick="closeMobileMenu()" data-i18n="nav_contact" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-100">Contact</a>
@@ -115,72 +118,71 @@
   </header>
 
   <!-- HERO SECTION -->
-  <section id="overview" class="hero-grid text-white relative overflow-hidden">
+  <section id="overview" class="pcb-hero text-white relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono font-bold">
-            <span>NCVT / DGT CRAFTSMEN TRAINING SCHEME (CTS)</span>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-mono font-bold">
+            <span>NCVT / DGT CRAFTSMEN TRAINING SCHEME • TRADE CODE: E MECH</span>
           </div>
 
           <h1 data-i18n="hero_title" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
-            Skill-First Technical Education at Government I.T.I. Ranni
+            Electronics Mechanic Trade — Government I.T.I. Ranni
           </h1>
 
           <p data-i18n="hero_desc" class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
-            Empowering trainees across Pathanamthitta with hands-on workshop training, CAD drafting studios, embedded electronics labs, and NCVT-certified 2-year engineering trades for Indian Railways, Kerala PSC, and core industry careers.
+            Hands-on NCVT 2-year technical training in Analog &amp; Digital Circuits, SMD Rework, Microcontrollers (8051/Arduino/ESP), Power Electronics, SMPS, Inverters, and Fiber Optic Systems for Indian Railways (ALP/Technician), ISRO, BEL, and core electronics careers.
           </p>
 
           <div class="flex flex-wrap gap-3 pt-1 no-print">
-            <a href="#trades" data-i18n="hero_cta_trades" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950 font-bold text-sm transition shadow-lg shadow-sky-500/20">
-              Explore Engineering Trades
+            <a href="#lab3d" data-i18n="hero_cta_3d" class="px-5 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-navy-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/20">
+              Explore 3D Electronics Lab
             </a>
             <a href="#notices" data-i18n="hero_cta_notices" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm transition">
-              View Official Notices
+              Official Circulars
             </a>
           </div>
 
           <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-white/10">
             <div>
               <div class="font-display font-extrabold text-xl sm:text-2xl text-white">2 Years</div>
-              <div data-i18n="stat_1" class="text-xs text-slate-400">4-Semester NCVT Trades</div>
+              <div data-i18n="stat_1" class="text-xs text-slate-400">2-Year NCVT Trade</div>
             </div>
             <div>
-              <div class="font-display font-extrabold text-xl sm:text-2xl text-sky-400">NSQF L4</div>
-              <div data-i18n="stat_2" class="text-xs text-slate-400">National Skill Standard</div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-cyan-400">NSQF L4</div>
+              <div data-i18n="stat_2" class="text-xs text-slate-400">National Skill Qualification</div>
             </div>
             <div>
-              <div class="font-display font-extrabold text-xl sm:text-2xl text-amber-400">10th Pass</div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-emerald-400">10th Pass</div>
               <div data-i18n="stat_3" class="text-xs text-slate-400">SSLC Entry Qualification</div>
             </div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 space-y-4">
-          <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="lg:col-span-5">
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-xs uppercase tracking-wider text-sky-300 font-bold">Active Engineering Units</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold">2026–27 Session</span>
+              <span class="font-mono text-xs uppercase tracking-wider text-cyan-300 font-bold">Core Workshop Modules</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold">E MECH LAB</span>
             </div>
 
-            <div class="p-4 rounded-xl bg-navy-900/80 border border-sky-500/30 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="font-display font-bold text-white text-base">Electronics Mechanic</span>
-                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono text-xs font-bold">E MECH</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-navy-900/90 border border-cyan-500/25 space-y-1">
+                <div class="font-mono font-bold text-cyan-300">01 • PCB &amp; SMD</div>
+                <p class="text-slate-300 leading-relaxed">Through-hole &amp; hot-air SMD soldering, multimeter fault tracing &amp; oscilloscope diagnostics.</p>
               </div>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                Analog &amp; Digital Circuits, SMD Rework, Microcontrollers (8051/Arduino), Power Electronics, SMPS, Inverters &amp; Fiber Optic Communication.
-              </p>
-            </div>
-
-            <div class="p-4 rounded-xl bg-navy-900/80 border border-amber-500/30 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="font-display font-bold text-white text-base">Draughtsman (Civil)</span>
-                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-xs font-bold">D/Civil</span>
+              <div class="p-3.5 rounded-xl bg-navy-900/90 border border-cyan-500/25 space-y-1">
+                <div class="font-mono font-bold text-emerald-300">02 • EMBEDDED</div>
+                <p class="text-slate-300 leading-relaxed">8051, Arduino &amp; ESP microcontroller interfacing, relays, IR/gas/proximity sensors.</p>
               </div>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                AutoCAD 2D/3D Architectural Drafting, Total Station &amp; Theodolite Surveying, Building Estimation, RCC Detailing &amp; Road/Irrigation Plans.
-              </p>
+              <div class="p-3.5 rounded-xl bg-navy-900/90 border border-cyan-500/25 space-y-1">
+                <div class="font-mono font-bold text-sky-300">03 • POWER ELEC</div>
+                <p class="text-slate-300 leading-relaxed">LM317/78xx regulators, SMPS, pure-sine inverters, online UPS &amp; battery testing.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-navy-900/90 border border-cyan-500/25 space-y-1">
+                <div class="font-mono font-bold text-indigo-300">04 • COMMS &amp; PV</div>
+                <p class="text-slate-300 leading-relaxed">Fiber optic splicing/OTDR basics, solar PV charge controllers &amp; display servicing.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -188,103 +190,186 @@
     </div>
   </section>
 
-  <!-- TRADES & SEMESTER 1-4 SYLLABUS HUB -->
-  <section id="trades" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+  <!-- INTERACTIVE 3D ELECTRONICS LAB -->
+  <section id="lab3d" class="py-16 sm:py-20 bg-navy-950 text-white border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-navy-700">NCVT 2-Year Engineering Trades</span>
-          <h2 data-i18n="trades_heading" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-900 mt-1">
-            Trade Labs &amp; Semester 1–4 Curriculum
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-cyan-400">Three.js WebGL Workshop</span>
+          <h2 data-i18n="lab3d_heading" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white mt-1">
+            Interactive 3D Electronics Lab
           </h2>
+          <p data-i18n="lab3d_sub" class="text-slate-400 text-sm sm:text-base mt-1.5">
+            Drag to rotate 360°, pinch/scroll to zoom, tap any 3D component to inspect pins &amp; specs, or toggle live circuit power.
+          </p>
         </div>
 
-        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 no-print" role="tablist">
-          <button id="tab-emech" onclick="switchTrade('emech')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-2xs transition cursor-pointer">
-            Electronics Mechanic
+        <div class="flex flex-wrap gap-2 no-print">
+          <button onclick="set3DModel('pcb')" id="btn-3d-pcb" class="px-3.5 py-2 rounded-lg bg-cyan-400 text-navy-950 text-xs font-extrabold transition cursor-pointer">
+            3D Microcontroller &amp; Sensor Board
           </button>
-          <button id="tab-dcivil" onclick="switchTrade('dcivil')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-navy-900 transition cursor-pointer">
-            Draughtsman Civil
+          <button onclick="set3DModel('psu')" id="btn-3d-psu" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition cursor-pointer">
+            3D LM317 Regulated Power Supply
+          </button>
+          <button onclick="toggle3DPower()" id="btn-3d-power" class="px-3.5 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-mono font-bold transition cursor-pointer">
+            POWER: ON
           </button>
         </div>
       </div>
 
-      <div id="trade-panel" class="bg-surface border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-2xs">
-        <!-- Rendered via JS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-cyan-500/30 bg-[#050914] relative h-[360px] sm:h-[430px]">
+          <div id="three-stage" class="w-full h-full"></div>
+          <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+            <span class="px-2.5 py-1 rounded bg-slate-900/85 border border-slate-700 font-mono text-[11px] text-cyan-300">
+              Drag: Rotate • Pinch/Wheel: Zoom • Tap Part: Inspect
+            </span>
+            <button onclick="reset3DCamera()" class="pointer-events-auto px-2.5 py-1 rounded bg-slate-900/90 hover:bg-slate-800 border border-slate-700 font-mono text-[11px] text-white cursor-pointer">
+              Reset View
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 rounded-2xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold uppercase text-cyan-400">Component Inspector</span>
+              <span id="inspector-badge" class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[11px] font-bold">ACTIVE</span>
+            </div>
+            <h3 id="inspector-title" class="font-display font-bold text-lg text-white">
+              ESP32 / Microcontroller Dev Module
+            </h3>
+            <p id="inspector-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              3.3V dual-core Wi-Fi/BLE controller used for GPIO digital switching, ADC sensor reading, PWM motor/LED control, and UART serial telemetry.
+            </p>
+            <div id="inspector-specs" class="p-3 rounded-xl bg-navy-950 border border-slate-800 font-mono text-xs text-cyan-300 space-y-1">
+              <div>VCC: 3.3V Regulated | VIN: 5V USB</div>
+              <div>Interfaces: GPIO, ADC, I2C, SPI, UART</div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-slate-800">
+            <div class="text-xs font-semibold text-slate-400">Quick Select 3D Part:</div>
+            <div id="part-buttons" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- INTERACTIVE WORKSHOP TOOLS -->
-  <section id="labs" class="py-16 sm:py-20 bg-surface border-b border-slate-200">
+  <!-- 1ST YEAR & 2ND YEAR SYLLABUS -->
+  <section id="syllabus" class="py-16 sm:py-20 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mb-10">
-        <span class="font-mono text-xs font-bold uppercase tracking-wider text-navy-700">Hands-On Trade Calculators</span>
-        <h2 data-i18n="labs_heading" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-900 mt-1">
-          Interactive Workshop Calculators
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-navy-700">NCVT 2-Year Trade • 1st Year &amp; 2nd Year</span>
+        <h2 data-i18n="syllabus_heading" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-900 mt-1">
+          Electronics Mechanic — 1st Year &amp; 2nd Year
         </h2>
-        <p data-i18n="labs_sub" class="text-slate-600 text-sm sm:text-base mt-2">
-          Quick lab helpers for Electronics Mechanic voltage/regulator/LED math and Draughtsman Civil brickwork/concrete quantity checks.
-        </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- E MECH Helper -->
+        <div class="rounded-2xl bg-surface border border-slate-200 p-6 sm:p-8 space-y-4 shadow-2xs">
+          <span class="px-3 py-1 rounded-full bg-sky-100 text-emech-700 font-mono text-xs font-bold">1ST YEAR</span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">1st Year Syllabus &amp; Lab</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <li class="p-3 rounded-xl bg-white border border-slate-200">
+              <strong class="text-navy-900 block">Safety, Hand Tools &amp; Soldering</strong>
+              Workshop safety, multimeter fault tracing, through-hole &amp; SMD soldering/desoldering.
+            </li>
+            <li class="p-3 rounded-xl bg-white border border-slate-200">
+              <strong class="text-navy-900 block">Passive &amp; Semiconductor Circuits</strong>
+              Resistors, capacitors, inductors, transformers, diodes, rectifiers, BJT/FET/MOSFET amplifiers &amp; oscillators.
+            </li>
+            <li class="p-3 rounded-xl bg-white border border-slate-200">
+              <strong class="text-navy-900 block">Digital Electronics &amp; Power Supplies</strong>
+              Logic gates, flip-flops, counters, CRO/DSO measurements, and 78xx/LM317 regulated power supplies.
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-surface border border-slate-200 p-6 sm:p-8 space-y-4 shadow-2xs">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">2ND YEAR</span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">2nd Year Syllabus &amp; Lab</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <li class="p-3 rounded-xl bg-white border border-slate-200">
+              <strong class="text-navy-900 block">Microcontrollers &amp; Sensors</strong>
+              8051 &amp; embedded controllers, relays, IR/proximity/gas sensors, displays &amp; hardware interfacing.
+            </li>
+            <li class="p-3 rounded-xl bg-white border border-slate-200">
+              <strong class="text-navy-900 block">SMPS, Inverters &amp; Power Electronics</strong>
+              SCR/TRIAC/MOSFET switching, SMPS, pure sine-wave inverters, online UPS &amp; battery diagnostics.
+            </li>
+            <li class="p-3 rounded-xl bg-white border border-slate-200">
+              <strong class="text-navy-900 block">Communication, Fiber Optics &amp; Solar PV</strong>
+              RF/optical fiber basics, solar PV charge controllers, display servicing &amp; 2nd-year project work.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CIRCUIT CALCULATORS -->
+  <section id="calculators" class="py-16 sm:py-20 bg-surface border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="font-mono text-xs font-bold uppercase tracking-wider text-navy-700">E MECH Bench Utilities</span>
+        <h2 data-i18n="calc_heading" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-900 mt-1">
+          Interactive Electronics Circuit Calculators
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="font-display font-bold text-lg text-navy-900">E MECH: LM317 / Resistor &amp; LED Calculator</h3>
-            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-emech-700 font-mono text-xs font-bold">E MECH</span>
+            <h3 class="font-display font-bold text-lg text-navy-900">LM317 Regulator &amp; LED Resistor Tool</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-emech-700 font-mono text-xs font-bold">DC LAB</span>
           </div>
 
           <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">Supply Voltage Vin (V)</label>
+              <label class="block font-semibold text-slate-700 mb-1">Input Voltage Vin (V)</label>
               <input id="calc-vin" type="number" step="0.1" value="12" oninput="calcElectronics()" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">LED / Load Voltage Vf (V)</label>
+              <label class="block font-semibold text-slate-700 mb-1">Target / LED Vf (V)</label>
               <input id="calc-vf" type="number" step="0.1" value="3.3" oninput="calcElectronics()" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">Current I (mA)</label>
+              <label class="block font-semibold text-slate-700 mb-1">Load Current (mA)</label>
               <input id="calc-ma" type="number" step="1" value="20" oninput="calcElectronics()" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">LM317 R1 (Ω, default 240)</label>
+              <label class="block font-semibold text-slate-700 mb-1">LM317 R1 (Ω)</label>
               <input id="calc-r1" type="number" step="1" value="240" oninput="calcElectronics()" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
             </div>
           </div>
 
-          <div id="emech-calc-out" class="p-4 rounded-xl bg-navy-950 text-sky-300 font-mono text-xs sm:text-sm space-y-1">
-            <!-- Populated via JS -->
-          </div>
+          <div id="emech-calc-out" class="p-4 rounded-xl bg-navy-950 text-cyan-300 font-mono text-xs sm:text-sm space-y-1"></div>
         </div>
 
-        <!-- D/Civil Helper -->
         <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="font-display font-bold text-lg text-navy-900">D/Civil: Brickwork &amp; Mortar Estimator</h3>
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-dcivil-700 font-mono text-xs font-bold">D/Civil</span>
+            <h3 class="font-display font-bold text-lg text-navy-900">NE555 Astable &amp; RC Time Constant</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">PULSE LAB</span>
           </div>
 
           <div class="grid grid-cols-3 gap-3 text-xs sm:text-sm">
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">Length L (m)</label>
-              <input id="civil-l" type="number" step="0.1" value="4.0" oninput="calcCivil()" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
+              <label class="block font-semibold text-slate-700 mb-1">R1 (kΩ)</label>
+              <input id="rc-r1" type="number" step="0.1" value="10" oninput="calcTimer()" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">Height H (m)</label>
-              <input id="civil-h" type="number" step="0.1" value="3.0" oninput="calcCivil()" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
+              <label class="block font-semibold text-slate-700 mb-1">R2 (kΩ)</label>
+              <input id="rc-r2" type="number" step="0.1" value="47" oninput="calcTimer()" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
             </div>
             <div>
-              <label class="block font-semibold text-slate-700 mb-1">Thickness T (m)</label>
-              <input id="civil-t" type="number" step="0.01" value="0.23" oninput="calcCivil()" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
+              <label class="block font-semibold text-slate-700 mb-1">C (µF)</label>
+              <input id="rc-c" type="number" step="0.01" value="10" oninput="calcTimer()" class="w-full px-3 py-2 rounded-lg border border-slate-300 font-mono" />
             </div>
           </div>
 
-          <div id="civil-calc-out" class="p-4 rounded-xl bg-navy-950 text-amber-300 font-mono text-xs sm:text-sm space-y-1">
-            <!-- Populated via JS -->
-          </div>
+          <div id="timer-calc-out" class="p-4 rounded-xl bg-navy-950 text-emerald-300 font-mono text-xs sm:text-sm space-y-1"></div>
         </div>
       </div>
     </div>
@@ -298,33 +383,30 @@
         <h2 data-i18n="admissions_heading" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-900 mt-1">
           Admission Eligibility &amp; Required Documents
         </h2>
-        <p data-i18n="admissions_sub" class="text-slate-600 text-sm sm:text-base mt-2">
-          Admissions to NCVT Craftsmen Training Scheme (CTS) trades at Government I.T.I. Ranni follow Department of Training, Kerala allotment rules.
-        </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="p-6 rounded-2xl bg-surface border border-slate-200 space-y-2">
-          <div class="font-mono text-xs font-bold text-emech-700">01 • QUALIFICATION</div>
+          <div class="font-mono text-xs font-bold text-emech-700">01 • ELIGIBILITY</div>
           <h3 class="font-display font-bold text-lg text-navy-900">SSLC / 10th Standard</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Passed SSLC / 10th standard (or equivalent recognized board) as per DGT / Directorate of Training Kerala norms.
+            Passed SSLC / 10th standard (or equivalent recognized board) as per DGT / Department of Industrial Training, Kerala norms.
           </p>
         </div>
 
         <div class="p-6 rounded-2xl bg-surface border border-slate-200 space-y-2">
-          <div class="font-mono text-xs font-bold text-dcivil-700">02 • DOCUMENTS</div>
-          <h3 class="font-display font-bold text-lg text-navy-900">Original Certificates</h3>
+          <div class="font-mono text-xs font-bold text-sky-700">02 • DOCUMENTS</div>
+          <h3 class="font-display font-bold text-lg text-navy-900">Verification Checklist</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            SSLC mark list, Transfer Certificate (TC), Conduct Certificate, Aadhaar copy, passport photos, and category/income certificates if applicable.
+            Original SSLC mark list, Transfer Certificate (TC), Conduct Certificate, Aadhaar copy, passport photos, and category/income certificates if applicable.
           </p>
         </div>
 
         <div class="p-6 rounded-2xl bg-surface border border-slate-200 space-y-2">
-          <div class="font-mono text-xs font-bold text-navy-700">03 • PORTAL</div>
-          <h3 class="font-display font-bold text-lg text-navy-900">State Allotment</h3>
+          <div class="font-mono text-xs font-bold text-navy-700">03 • ALLOTMENT</div>
+          <h3 class="font-display font-bold text-lg text-navy-900">Single-Window Portal</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Track official admission schedules and single-window allotment updates via <span class="font-mono text-xs font-semibold">itiadmissions.kerala.gov.in</span> and live circulars below.
+            Follow official admission schedules at <span class="font-mono text-xs font-semibold">itiadmissions.kerala.gov.in</span> and live circulars below.
           </p>
         </div>
       </div>
@@ -336,7 +418,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="font-mono text-xs font-bold uppercase tracking-wider text-navy-700">Live Sheet &amp; App Circulars</span>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-navy-700">Live Circulars &amp; Lab Announcements</span>
           <h2 data-i18n="notices_heading" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy-900 mt-1">
             Official Notice Board
           </h2>
@@ -348,15 +430,12 @@
         <div class="flex flex-wrap gap-2 no-print" id="notice-filter-bar">
           <button onclick="filterNotices('all')" data-filter="all" class="notice-filter-btn px-3.5 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-bold transition cursor-pointer">All</button>
           <button onclick="filterNotices('emech')" data-filter="emech" class="notice-filter-btn px-3.5 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 text-xs font-semibold transition cursor-pointer">E MECH</button>
-          <button onclick="filterNotices('dcivil')" data-filter="dcivil" class="notice-filter-btn px-3.5 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 text-xs font-semibold transition cursor-pointer">D/Civil</button>
           <button onclick="filterNotices('admissions')" data-filter="admissions" class="notice-filter-btn px-3.5 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 text-xs font-semibold transition cursor-pointer">Admissions</button>
           <button onclick="filterNotices('exams')" data-filter="exams" class="notice-filter-btn px-3.5 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 text-xs font-semibold transition cursor-pointer">Exams</button>
         </div>
       </div>
 
-      <div id="notices-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Rendered dynamically via JS -->
-      </div>
+      <div id="notices-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
   </section>
 
@@ -387,7 +466,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-6 bg-surface border border-slate-200 rounded-2xl p-6 space-y-4">
-          <h3 class="font-display font-bold text-lg text-navy-900">Government I.T.I. Ranni</h3>
+          <h3 class="font-display font-bold text-lg text-navy-900">Government I.T.I. Ranni — Electronics Mechanic</h3>
           <p class="text-sm text-slate-700">
             <strong>Location:</strong> Ranni, Pathanamthitta District, Kerala — PIN: 689672 (<span class="font-mono text-xs">9.3850° N, 76.7850° E</span>)
           </p>
@@ -397,7 +476,7 @@
           <div class="flex flex-wrap gap-3 pt-2 text-xs font-bold">
             <a href="https://det.kerala.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-navy-900 text-white hover:bg-navy-800">DET Kerala ↗</a>
             <a href="https://itiadmissions.kerala.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-100 text-emech-700 hover:bg-sky-200">ITI Admissions ↗</a>
-            <a href="https://www.ncvtmis.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-amber-100 text-dcivil-700 hover:bg-amber-200">NCVT MIS ↗</a>
+            <a href="https://www.ncvtmis.gov.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 hover:bg-emerald-200">NCVT MIS ↗</a>
           </div>
         </div>
 
@@ -416,281 +495,123 @@
   <!-- FOOTER -->
   <footer class="bg-navy-950 text-slate-400 text-xs border-t border-slate-800 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>
-        <strong class="text-white">Government Industrial Training Institute (I.T.I.) Ranni</strong> • Pathanamthitta, Kerala
-      </div>
-      <div class="font-mono text-[11px] text-slate-500">
-        NCVT CTS Portal • Electronics Mechanic &amp; Draughtsman Civil
-      </div>
+      <div><strong class="text-white">Government I.T.I. Ranni</strong> • Pathanamthitta, Kerala</div>
+      <div class="font-mono text-[11px] text-slate-500">NCVT Electronics Mechanic (1st &amp; 2nd Year)</div>
     </div>
   </footer>
 
   <script>
     const GAS_NOTICES_URL = "https://script.google.com/macros/s/AKfycbxw7mmDtSP9Q3faNIARj_NJ80fnUp1fuNBQtAlvLHO0t05et2pj9Q7UNEK-TbxSHJDw1Q/exec";
-
-    let currentLang = "en";
-    let currentTrade = "emech";
-    let currentNoticeCategory = "all";
+    let currentLang = "en", currentNoticeCategory = "all";
 
     const i18nStrings = {
       en: {
         lang_btn: "മലയാളം",
         top_dept: "Department of Industrial Training, Government of Kerala • NCVT Affiliated",
         brand_title: "Government I.T.I. Ranni",
-        brand_sub: "Pathanamthitta District • E MECH & D/Civil",
-        nav_overview: "Overview",
-        nav_trades: "Trades",
-        nav_labs: "Interactive Tools",
-        nav_admissions: "Admissions",
-        nav_notices: "Notices",
-        nav_contact: "Contact",
-        btn_live_circulars: "Live Circulars",
-        hero_title: "Skill-First Technical Education at Government I.T.I. Ranni",
-        hero_desc: "Empowering trainees across Pathanamthitta with hands-on workshop training, CAD drafting studios, embedded electronics labs, and NCVT-certified 2-year engineering trades for Indian Railways, Kerala PSC, and core industry careers.",
-        hero_cta_trades: "Explore Engineering Trades",
-        hero_cta_notices: "View Official Notices",
-        stat_1: "4-Semester NCVT Trades",
-        stat_2: "National Skill Standard",
-        stat_3: "SSLC Entry Qualification",
-        trades_heading: "Trade Labs & Semester 1–4 Curriculum",
-        labs_heading: "Interactive Workshop Calculators",
-        labs_sub: "Quick lab helpers for Electronics Mechanic voltage/regulator/LED math and Draughtsman Civil brickwork/concrete quantity checks.",
+        brand_sub: "Department of Electronics Mechanic (NCVT CTS)",
+        nav_overview: "Overview", nav_3d: "3D Electronics Lab", nav_syllabus: "1st & 2nd Year",
+        nav_calc: "Circuit Tools", nav_admissions: "Admissions", nav_notices: "Notices", nav_contact: "Contact",
+        hero_title: "Electronics Mechanic Trade — Government I.T.I. Ranni",
+        hero_desc: "2-year NCVT technical training in Analog & Digital Circuits, SMD Rework, Microcontrollers, SMPS, Inverters & Fiber Optics.",
+        hero_cta_3d: "Explore 3D Electronics Lab", hero_cta_notices: "Official Circulars",
+        stat_1: "2-Year NCVT Trade", stat_2: "National Skill Qualification", stat_3: "SSLC Entry Qualification",
+        lab3d_heading: "Interactive 3D Electronics Lab",
+        lab3d_sub: "Drag to rotate 360°, pinch/scroll to zoom, tap any 3D component to inspect specs, or toggle live circuit power.",
+        syllabus_heading: "Electronics Mechanic — 1st Year & 2nd Year",
+        calc_heading: "Interactive Electronics Circuit Calculators",
         admissions_heading: "Admission Eligibility & Required Documents",
-        admissions_sub: "Admissions to NCVT Craftsmen Training Scheme (CTS) trades at Government I.T.I. Ranni follow Department of Training, Kerala allotment rules.",
-        notices_heading: "Official Notice Board",
-        contact_heading: "Campus Location & Official Portals"
+        notices_heading: "Official Notice Board", contact_heading: "Campus Location & Official Portals"
       },
       ml: {
         lang_btn: "English",
         top_dept: "വ്യാവസായിക പരിശീലന വകുപ്പ്, കേരള സർക്കാർ • NCVT അംഗീകൃത സ്ഥാപനം",
         brand_title: "ഗവൺമെന്റ് ഐ.ടി.ഐ. റാന്നി",
-        brand_sub: "പത്തനംതിട്ട ജില്ല • ഇലക്ട്രോണിക്സ് മെക്കാനിക് & ഡ്രാഫ്റ്റ്സ്മാൻ സിവിൽ",
-        nav_overview: "ആമുഖം",
-        nav_trades: "ട്രേഡുകൾ",
-        nav_labs: "ലബോറട്ടറി ടൂളുകൾ",
-        nav_admissions: "അഡ്മിഷൻ",
-        nav_notices: "അറിയിപ്പുകൾ",
-        nav_contact: "വിലാസം",
-        btn_live_circulars: "തത്സമയ അറിയിപ്പുകൾ",
-        hero_title: "ഗവൺമെന്റ് ഐ.ടി.ഐ. റാന്നി — തൊഴിലധിഷ്ഠിത സാങ്കേതിക വിദ്യാഭ്യാസം",
-        hero_desc: "ഇന്ത്യൻ റെയിൽവേ, കേരള പി.എസ്.സി, വ്യവസായ മേഖലകൾ എന്നിവയ്ക്കായി 2 വർഷത്തെ NCVT എഞ്ചിനീയറിംഗ് ട്രേഡുകളിൽ പ്രായോഗിക പരിശീലനം നൽകുന്നു.",
-        hero_cta_trades: "ട്രേഡുകൾ കാണുക",
-        hero_cta_notices: "അറിയിപ്പുകൾ വായിക്കുക",
-        stat_1: "4 സെമസ്റ്റർ NCVT കോഴ്സുകൾ",
-        stat_2: "ദേശീയ നൈപുണ്യ നിലവാരം",
-        stat_3: "SSLC അടിസ്ഥാന യോഗ്യത",
-        trades_heading: "ട്രേഡ് ലാബുകളും സെമസ്റ്റർ 1–4 സിലബസും",
-        labs_heading: "വർക്ക്ഷോപ്പ് കാൽക്കുലേറ്ററുകൾ",
-        labs_sub: "ഇലക്ട്രോണിക്സ് മെക്കാനിക്, ഡ്രാഫ്റ്റ്സ്മാൻ സിവിൽ ട്രേഡുകൾക്കുള്ള ദ്രുത കണക്കുകൂട്ടൽ സഹായികൾ.",
-        admissions_heading: "അഡ്മിഷൻ യോഗ്യതയും ആവശ്യമായ രേഖകളും",
-        admissions_sub: "കേരള വ്യാവസായിക പരിശീലന വകുപ്പിന്റെ ഏകജാലക അലോട്ട്മെന്റ് വഴിയാണ് പ്രവേശനം.",
-        notices_heading: "ഔദ്യോഗിക നോട്ടീസ് ബോർഡ്",
-        contact_heading: "ക്യാമ്പസ് വിലാസവും ഔദ്യോഗിക പോർട്ടലുകളും"
-      }
-    };
-
-    const tradesData = {
-      emech: {
-        code: "E MECH • NSQF Level 4",
-        title: "Electronics Mechanic (2 Years / 4 Semesters)",
-        badgeClass: "bg-sky-100 text-emech-700",
-        desc: "Hands-on training in analog/digital electronics, SMD soldering, microcontroller interfacing, power supplies, inverters/UPS, industrial sensors, and communication systems.",
-        semesters: [
-          { sem: "Semester 1", topics: "Workshop Safety, Hand Tools, Soldering, Resistors/Capacitors/Inductors, Ohm's & Kirchhoff's Laws, Diodes & Rectifiers." },
-          { sem: "Semester 2", topics: "BJT/FET/MOSFET Amplifiers, Oscillators, Digital Logic Gates, Flip-Flops, Counters, Regulated Power Supplies (LM317/78xx)." },
-          { sem: "Semester 3", topics: "8051 & Embedded Microcontrollers, Sensors & Transducers, SMPS, Inverters, Online UPS & Battery Management." },
-          { sem: "Semester 4", topics: "Fiber Optic Communication, Solar PV Systems, LED/LCD Display Servicing, Industrial Automation & Project Work." }
-        ]
-      },
-      dcivil: {
-        code: "D/Civil • NSQF Level 4",
-        title: "Draughtsman (Civil) (2 Years / 4 Semesters)",
-        badgeClass: "bg-amber-100 text-dcivil-700",
-        desc: "Comprehensive training in engineering drawing, AutoCAD 2D/3D drafting, chain/compass/leveling/Total Station surveying, building estimation, and RCC detailing.",
-        semesters: [
-          { sem: "Semester 1", topics: "Engineering Drawing Instruments, Geometrical Constructions, Scales, Orthographic & Isometric Projections, Building Materials." },
-          { sem: "Semester 2", topics: "Masonry, Foundations, Doors/Windows, Roofs, Chain & Compass Surveying, Plane Table & AutoCAD 2D Fundamentals." },
-          { sem: "Semester 3", topics: "Leveling & Contouring, Theodolite & Total Station Surveying, Residential & Public Building Planning, RCC Detailing." },
-          { sem: "Semester 4", topics: "Quantity Surveying & Estimation, Rate Analysis, Roads/Culverts/Irrigation Drawings, AutoCAD 3D & Site Project." }
-        ]
+        brand_sub: "ഇലക്ട്രോണിക്സ് മെക്കാനിക് വിഭാഗം (NCVT CTS)",
+        nav_overview: "ആമുഖം", nav_3d: "3D ലാബ്", nav_syllabus: "1 & 2 വർഷം",
+        nav_calc: "കാൽക്കുലേറ്ററുകൾ", nav_admissions: "അഡ്മിഷൻ", nav_notices: "അറിയിപ്പുകൾ", nav_contact: "വിലാസം",
+        hero_title: "ഇലക്ട്രോണിക്സ് മെക്കാനിക് ട്രേഡ് — ഗവൺമെന്റ് ഐ.ടി.ഐ. റാന്നി",
+        hero_desc: "ഇലക്ട്രോണിക്സ് സർക്യൂട്ടുകൾ, മൈക്രോകൺട്രോളറുകൾ, SMPS, ഇൻവെർട്ടറുകൾ എന്നിവയിൽ 2 വർഷത്തെ NCVT പരിശീലനം.",
+        hero_cta_3d: "3D ലാബ് കാണുക", hero_cta_notices: "അറിയിപ്പുകൾ വായിക്കുക",
+        stat_1: "2 വർഷ NCVT ട്രേഡ്", stat_2: "ദേശീയ നൈപുണ്യ നിലവാരം", stat_3: "SSLC അടിസ്ഥാന യോഗ്യത",
+        lab3d_heading: "ഇന്ററാക്ടീവ് 3D ഇലക്ട്രോണിക്സ് ലാബ്",
+        lab3d_sub: "തിരിക്കാൻ ഡ്രാഗ് ചെയ്യുക, സൂം ചെയ്യാൻ പിഞ്ച്/സ്ക്രോൾ ചെയ്യുക, ഭാഗങ്ങൾ ടാപ്പ് ചെയ്ത് പരിശോധിക്കുക.",
+        syllabus_heading: "ഇലക്ട്രോണിക്സ് മെക്കാനിക് — ഒന്നാം വർഷം & രണ്ടാം വർഷം",
+        calc_heading: "ഇലക്ട്രോണിക്സ് സർക്യൂട്ട് കാൽക്കുലേറ്ററുകൾ",
+        admissions_heading: "അഡ്മിഷൻ യോഗ്യതയും രേഖകളും",
+        notices_heading: "ഔദ്യോഗിക നോട്ടീസ് ബോർഡ്", contact_heading: "ക്യാമ്പസ് വിലാസവും പോർട്ടലുകളും"
       }
     };
 
     const builtinCirculars = [
-      {
-        id: "builtin-1",
-        tag: "admissions",
-        badgeLabel: "Admissions",
-        badgeClass: "bg-emerald-100 text-emerald-800",
-        date: "2026 Session",
-        titleEn: "NCVT Craftsmen Training Scheme (CTS) Admission Helpdesk",
-        titleMl: "NCVT അഡ്മിഷൻ ഹെൽപ്പ് ഡെസ്ക് — ഗവ. ഐ.ടി.ഐ. റാന്നി",
-        summaryEn: "Applicants for Electronics Mechanic and Draughtsman Civil can verify SSLC, TC, and community certificates at the campus office.",
-        summaryMl: "ഇലക്ട്രോണിക്സ് മെക്കാനിക്, ഡ്രാഫ്റ്റ്സ്മാൻ സിവിൽ ട്രേഡുകളിലേക്ക് അപേക്ഷിക്കുന്നവർക്ക് ഓഫീസിൽ രേഖകൾ പരിശോധിക്കാം.",
-        body: [
-          "Candidates allotted to Government I.T.I. Ranni must report with original SSLC mark list, Transfer Certificate, Conduct Certificate, Aadhaar card, and applicable reservation certificates."
-        ]
-      },
-      {
-        id: "builtin-2",
-        tag: "emech",
-        badgeLabel: "E MECH",
-        badgeClass: "bg-sky-100 text-emech-700",
-        date: "Lab Notice",
-        titleEn: "Electronics Mechanic Workshop Practical & Record Verification",
-        titleMl: "ഇലക്ട്രോണിക്സ് മെക്കാനിക് പ്രാക്ടിക്കൽ & റെക്കോർഡ് പരിശോധന",
-        summaryEn: "All E MECH trainees must bring completed practical records, multimeter leads, and safety footwear for workshop sessions.",
-        summaryMl: "എല്ലാ E MECH ട്രെയിനികളും പ്രാക്ടിക്കൽ റെക്കോർഡും മൾട്ടിമീറ്ററും വർക്ക്ഷോപ്പ് സെഷനിൽ ഹാജരാക്കേണ്ടതാണ്.",
-        body: [
-          "Trainees of 1st and 2nd year Electronics Mechanic units are instructed to keep their practical job records up to date for formative assessment."
-        ]
-      },
-      {
-        id: "builtin-3",
-        tag: "dcivil",
-        badgeLabel: "D/Civil",
-        badgeClass: "bg-amber-100 text-dcivil-700",
-        date: "Field Survey",
-        titleEn: "Draughtsman Civil Total Station & CAD Studio Schedule",
-        titleMl: "ഡ്രാഫ്റ്റ്സ്മാൻ സിവിൽ ടോട്ടൽ സ്റ്റേഷൻ & CAD ലാബ് ഷെഡ്യൂൾ",
-        summaryEn: "Field surveying practice and AutoCAD building plan submission schedule for D/Civil batches.",
-        summaryMl: "D/Civil ബാച്ചുകളുടെ ഫീൽഡ് സർവേയിംഗ് പരിശീലനവും AutoCAD ഡ്രോയിംഗ് സബ്മിഷൻ സമയക്രമവും.",
-        body: [
-          "D/Civil trainees should complete their AutoCAD floor plan and elevation sheets before weekly studio evaluation."
-        ]
-      }
+      { id: "b1", tag: "admissions", badgeLabel: "Admissions", badgeClass: "bg-emerald-100 text-emerald-800", date: "2026 Session",
+        titleEn: "NCVT E MECH Admission & Document Verification", titleMl: "NCVT E MECH അഡ്മിഷൻ & രേഖാ പരിശോധന",
+        summaryEn: "Report with SSLC mark list, TC, Conduct Certificate, and Aadhaar.", summaryMl: "SSLC മാർക്ക് ലിസ്റ്റ്, TC, സ്വഭാവ സർട്ടിഫിക്കറ്റ്, ആധാർ എന്നിവയുമായി എത്തുക.",
+        body: ["Candidates allotted to Government I.T.I. Ranni should bring original certificates and copies for verification."] },
+      { id: "b2", tag: "emech", badgeLabel: "E MECH", badgeClass: "bg-sky-100 text-emech-700", date: "Lab Notice",
+        titleEn: "1st & 2nd Year Practical Record & Multimeter Check", titleMl: "1 & 2 വർഷ പ്രാക്ടിക്കൽ റെക്കോർഡ് പരിശോധന",
+        summaryEn: "Keep practical records, soldering/multimeter tools, and safety gear ready.", summaryMl: "പ്രാക്ടിക്കൽ റെക്കോർഡും മൾട്ടിമീറ്ററും സജ്ജമായി സൂക്ഷിക്കുക.",
+        body: ["1st and 2nd year Electronics Mechanic practical assessment includes circuit testing, power supplies, and microcontrollers."] }
     ];
 
     let circularsData = builtinCirculars.slice();
-
     const CATEGORY_META = {
       emech: { tag: "emech", badgeLabel: "E MECH", badgeClass: "bg-sky-100 text-emech-700" },
-      dcivil: { tag: "dcivil", badgeLabel: "D/Civil", badgeClass: "bg-amber-100 text-dcivil-700" },
       admissions: { tag: "admissions", badgeLabel: "Admissions", badgeClass: "bg-emerald-100 text-emerald-800" },
       exams: { tag: "exams", badgeLabel: "Exams", badgeClass: "bg-indigo-100 text-indigo-800" }
     };
 
     function toggleLanguage() {
       currentLang = currentLang === "en" ? "ml" : "en";
-      const dict = i18nStrings[currentLang];
-      document.getElementById("lang-toggle-text").textContent = dict.lang_btn;
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
+      const d = i18nStrings[currentLang];
+      document.getElementById("lang-toggle-text").textContent = d.lang_btn;
+      document.querySelectorAll("[data-i18n]").forEach(el => { if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n]; });
       filterNotices(currentNoticeCategory);
     }
-
-    function toggleMobileMenu() {
-      document.getElementById("mobile-menu").classList.toggle("hidden");
-    }
-
-    function closeMobileMenu() {
-      document.getElementById("mobile-menu").classList.add("hidden");
-    }
-
-    function switchTrade(tradeKey) {
-      currentTrade = tradeKey;
-      const btnE = document.getElementById("tab-emech");
-      const btnC = document.getElementById("tab-dcivil");
-      if (tradeKey === "emech") {
-        btnE.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-2xs transition cursor-pointer";
-        btnC.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-navy-900 transition cursor-pointer";
-      } else {
-        btnC.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-900 text-white shadow-2xs transition cursor-pointer";
-        btnE.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-navy-900 transition cursor-pointer";
-      }
-
-      const t = tradesData[tradeKey];
-      document.getElementById("trade-panel").innerHTML = `
-        <div class="space-y-6">
-          <div class="space-y-2">
-            <span class="inline-block px-3 py-1 rounded-full font-mono text-xs font-bold ${t.badgeClass}">${t.code}</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">${t.title}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed max-w-3xl">${t.desc}</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${t.semesters.map(s => `
-              <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-1">
-                <div class="font-mono text-xs font-bold text-navy-700">${s.sem}</div>
-                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${s.topics}</p>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }
+    function toggleMobileMenu() { document.getElementById("mobile-menu").classList.toggle("hidden"); }
+    function closeMobileMenu() { document.getElementById("mobile-menu").classList.add("hidden"); }
 
     function calcElectronics() {
       const vin = parseFloat(document.getElementById("calc-vin").value) || 0;
       const vf = parseFloat(document.getElementById("calc-vf").value) || 0;
       const ma = parseFloat(document.getElementById("calc-ma").value) || 1;
       const r1 = parseFloat(document.getElementById("calc-r1").value) || 240;
-
       const drop = Math.max(0, vin - vf);
-      const amps = ma / 1000;
-      const rSeries = amps > 0 ? drop / amps : 0;
-      const powerMw = drop * ma;
+      const rSeries = drop / (ma / 1000);
       const r2ForVf = r1 * Math.max(0, (vf / 1.25) - 1);
-
-      document.getElementById("emech-calc-out").innerHTML = `
-        <div>Series Resistor R = <strong>${rSeries.toFixed(1)} Ω</strong> (Power: ${powerMw.toFixed(0)} mW)</div>
-        <div>LM317 R2 for Vout=${vf.toFixed(1)}V (with R1=${r1}Ω): <strong>${r2ForVf.toFixed(0)} Ω</strong></div>
-      `;
+      document.getElementById("emech-calc-out").innerHTML =
+        `<div>LED Series R = <strong>${rSeries.toFixed(1)} Ω</strong> (Drop: ${drop.toFixed(1)}V, P: ${(drop * ma).toFixed(0)} mW)</div>` +
+        `<div>LM317 R2 for ${vf.toFixed(1)}V: <strong>${r2ForVf.toFixed(0)} Ω</strong></div>`;
     }
 
-    function calcCivil() {
-      const l = parseFloat(document.getElementById("civil-l").value) || 0;
-      const h = parseFloat(document.getElementById("civil-h").value) || 0;
-      const t = parseFloat(document.getElementById("civil-t").value) || 0;
-
-      const vol = l * h * t;
-      const bricks = Math.ceil(vol * 500);
-      const dryMortar = vol * 0.30;
-
-      document.getElementById("civil-calc-out").innerHTML = `
-        <div>Masonry Volume = <strong>${vol.toFixed(2)} m³</strong></div>
-        <div>Est. Standard Bricks (~500/m³) = <strong>${bricks} Nos</strong> | Dry Mortar ≈ <strong>${dryMortar.toFixed(2)} m³</strong></div>
-      `;
+    function calcTimer() {
+      const r1 = (parseFloat(document.getElementById("rc-r1").value) || 0) * 1000;
+      const r2 = (parseFloat(document.getElementById("rc-r2").value) || 0) * 1000;
+      const c = (parseFloat(document.getElementById("rc-c").value) || 0) * 1e-6;
+      const denom = (r1 + 2 * r2) * c;
+      const freq = denom > 0 ? 1.44 / denom : 0;
+      const duty = (r1 + 2 * r2) > 0 ? ((r1 + r2) / (r1 + 2 * r2)) * 100 : 0;
+      document.getElementById("timer-calc-out").innerHTML =
+        `<div>555 Freq ≈ <strong>${freq.toFixed(2)} Hz</strong> | Duty ≈ <strong>${duty.toFixed(1)}%</strong></div>` +
+        `<div>RC τ = <strong>${(r2 * c * 1000).toFixed(1)} ms</strong></div>`;
     }
 
-    function filterNotices(category) {
-      currentNoticeCategory = category;
-      document.querySelectorAll(".notice-filter-btn").forEach(btn => {
-        if (btn.getAttribute("data-filter") === category) {
-          btn.className = "notice-filter-btn px-3.5 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-bold transition cursor-pointer";
-        } else {
-          btn.className = "notice-filter-btn px-3.5 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 text-xs font-semibold transition cursor-pointer";
-        }
+    function filterNotices(cat) {
+      currentNoticeCategory = cat;
+      document.querySelectorAll(".notice-filter-btn").forEach(b => {
+        b.className = b.dataset.filter === cat
+          ? "notice-filter-btn px-3.5 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-bold cursor-pointer"
+          : "notice-filter-btn px-3.5 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-200 text-xs font-semibold cursor-pointer";
       });
-
-      const list = category === "all"
-        ? circularsData
-        : circularsData.filter(c => c.tag === category);
-
-      const grid = document.getElementById("notices-grid");
-      const readLabel = currentLang === "ml" ? "പൂർണ്ണമായി വായിക്കുക →" : "Read Full Notice →";
-
-      grid.innerHTML = list.map(c => {
+      const list = cat === "all" ? circularsData : circularsData.filter(c => c.tag === cat);
+      const lbl = currentLang === "ml" ? "പൂർണ്ണമായി വായിക്കുക →" : "Read Full Notice →";
+      document.getElementById("notices-grid").innerHTML = list.map(c => {
         const title = currentLang === "ml" ? (c.titleMl || c.titleEn) : c.titleEn;
-        const summary = currentLang === "ml" ? (c.summaryMl || c.summaryEn) : c.summaryEn;
-        return `
-          <article class="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${c.badgeClass}">${c.badgeLabel}</span>
-                <span class="font-mono text-xs text-slate-500">${c.date}</span>
-              </div>
-              <h3 class="font-display font-bold text-base sm:text-lg text-navy-900 leading-snug">${title}</h3>
-              <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${summary}</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end no-print">
-              <button onclick="openNoticeModal('${String(c.id).replace(/'/g, "\\'")}')" class="text-xs font-bold text-navy-700 hover:text-navy-950 cursor-pointer">
-                ${readLabel}
-              </button>
-            </div>
-          </article>
-        `;
+        const sum = currentLang === "ml" ? (c.summaryMl || c.summaryEn) : c.summaryEn;
+        return `<article class="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs flex flex-col justify-between">
+          <div><div class="flex justify-between gap-2 mb-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${c.badgeClass}">${c.badgeLabel}</span><span class="font-mono text-xs text-slate-500">${c.date}</span></div>
+          <h3 class="font-display font-bold text-base text-navy-900">${title}</h3><p class="text-xs sm:text-sm text-slate-600 mt-2">${sum}</p></div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end no-print"><button onclick="openNoticeModal('${String(c.id).replace(/'/g, "\\'")}')" class="text-xs font-bold text-navy-700 cursor-pointer">${lbl}</button></div></article>`;
       }).join("");
     }
 
@@ -701,65 +622,167 @@
       document.getElementById("notice-modal-date").textContent = item.date;
       document.getElementById("notice-modal-title").textContent = currentLang === "ml" ? (item.titleMl || item.titleEn) : item.titleEn;
       document.getElementById("notice-modal-body").innerHTML = item.body.map(p => `<p>${p}</p>`).join("");
-      const modal = document.getElementById("notice-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      const m = document.getElementById("notice-modal"); m.classList.remove("hidden"); m.classList.add("flex");
     }
-
-    function closeNoticeModal() {
-      const modal = document.getElementById("notice-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function normalizeSheetNotice(item, idx) {
-      const key = String(item.category || "admissions").trim().toLowerCase();
-      const meta = CATEGORY_META[key] || {
-        tag: "admissions",
-        badgeLabel: item.category || "Notice",
-        badgeClass: "bg-slate-100 text-slate-800"
-      };
-      const bodyList = Array.isArray(item.body) && item.body.length
-        ? item.body
-        : [String(item.body || item.summary_en || "")];
-
-      return {
-        id: item.id || ("live-" + idx),
-        tag: meta.tag,
-        badgeLabel: meta.badgeLabel,
-        badgeClass: meta.badgeClass,
-        date: item.date || "",
-        titleEn: item.title_en || "",
-        titleMl: item.title_ml || item.title_en || "",
-        summaryEn: item.summary_en || "",
-        summaryMl: item.summary_ml || item.summary_en || "",
-        body: bodyList
-      };
-    }
+    function closeNoticeModal() { const m = document.getElementById("notice-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
 
     async function syncLiveCirculars() {
-      const statusEl = document.getElementById("notice-sync-status");
+      const st = document.getElementById("notice-sync-status");
       try {
-        const res = await fetch(`${GAS_NOTICES_URL}?action=getNotices`, { redirect: "follow" });
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.notices) && data.notices.length > 0) {
-          const liveItems = data.notices.map(normalizeSheetNotice);
-          circularsData = [...liveItems, ...builtinCirculars];
+        const r = await fetch(`${GAS_NOTICES_URL}?action=getNotices`, { redirect: "follow" });
+        const d = await r.json();
+        if (d && d.ok && Array.isArray(d.notices) && d.notices.length) {
+          const live = d.notices.map((it, i) => {
+            const meta = CATEGORY_META[String(it.category || "emech").toLowerCase()] || CATEGORY_META.emech;
+            return { id: it.id || "live-" + i, tag: meta.tag, badgeLabel: meta.badgeLabel, badgeClass: meta.badgeClass,
+              date: it.date || "", titleEn: it.title_en || "", titleMl: it.title_ml || it.title_en || "",
+              summaryEn: it.summary_en || "", summaryMl: it.summary_ml || it.summary_en || "",
+              body: Array.isArray(it.body) && it.body.length ? it.body : [String(it.body || it.summary_en || "")] };
+          });
+          circularsData = [...live, ...builtinCirculars];
           filterNotices(currentNoticeCategory);
-          if (statusEl) statusEl.textContent = `Live feed connected (${liveItems.length} live notices)`;
-        } else if (statusEl) {
-          statusEl.textContent = "Connected • Showing official circulars";
-        }
-      } catch (err) {
-        if (statusEl) statusEl.textContent = "Showing offline circulars";
-      }
+          if (st) st.textContent = `Live feed connected (${live.length} live notices)`;
+        } else if (st) st.textContent = "Connected • Showing E MECH circulars";
+      } catch (_) { if (st) st.textContent = "Showing offline E MECH circulars"; }
     }
 
-    switchTrade("emech");
-    calcElectronics();
-    calcCivil();
-    filterNotices("all");
-    document.addEventListener("DOMContentLoaded", syncLiveCirculars);
+    const PARTS_INFO = {
+      pcb: {
+        mcu: { name: "Microcontroller (MCU)", desc: "Reads sensors and drives digital/PWM outputs.", specs: ["Pins: GPIO, ADC, I2C, UART", "Logic: 3.3V / 5V"] },
+        cap: { name: "Decoupling Capacitor", desc: "Filters supply noise near IC power pins.", specs: ["Type: Ceramic / Electrolytic", "Role: Ripple Suppression"] },
+        res: { name: "Current-Limit Resistor", desc: "Limits current for LEDs, bases & pull-ups.", specs: ["Formula: V = I × R", "Power: P = I² × R"] },
+        led: { name: "Status LED", desc: "Shows active power rail or signal pulse.", specs: ["Vf: ~2.0V–3.3V", "Current: ~10–20 mA"] }
+      },
+      psu: {
+        xfmr: { name: "Step-Down Transformer", desc: "Steps down AC mains to low AC voltage.", specs: ["Input: AC Mains", "Output: Isolated Low AC"] },
+        reg: { name: "LM317 Regulator IC", desc: "Adjustable positive voltage regulator.", specs: ["Vref: 1.25V", "Vout = 1.25(1 + R2/R1)"] },
+        cap: { name: "Filter Capacitor", desc: "Smooths rectified DC ripple.", specs: ["Role: DC Filtering", "Rating: > Vin Peak"] },
+        led: { name: "Output Rail LED", desc: "Indicates regulated DC output state.", specs: ["Rail: Regulated DC", "Check: Multimeter DC V"] }
+      }
+    };
+
+    let scene, camera, renderer, rootGroup, powerOn = true, activeModel = "pcb", interactables = [];
+    let rotX = 0.55, rotY = -0.55, camDist = 6.2, dragging = false, prevX = 0, prevY = 0, downX = 0, downY = 0;
+
+    function init3DLab() {
+      const box = document.getElementById("three-stage");
+      if (!box || typeof THREE === "undefined") return;
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 100);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(box.clientWidth, box.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      box.innerHTML = "";
+      box.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const d1 = new THREE.DirectionalLight(0x38bdf8, 1.1); d1.position.set(4, 7, 5); scene.add(d1);
+      const d2 = new THREE.DirectionalLight(0x34d399, 0.6); d2.position.set(-5, 3, -4); scene.add(d2);
+
+      rootGroup = new THREE.Group();
+      scene.add(rootGroup);
+      build3DModel("pcb");
+
+      const dom = renderer.domElement;
+      dom.addEventListener("pointerdown", e => { dragging = true; prevX = downX = e.clientX; prevY = downY = e.clientY; });
+      window.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        rotY += (e.clientX - prevX) * 0.01;
+        rotX = Math.max(-1.25, Math.min(1.25, rotX + (e.clientY - prevY) * 0.01));
+        prevX = e.clientX; prevY = e.clientY;
+      });
+      window.addEventListener("pointerup", e => {
+        if (!dragging) return;
+        dragging = false;
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) < 6) handle3DTap(e.clientX, e.clientY);
+      });
+      dom.addEventListener("wheel", e => { e.preventDefault(); camDist = Math.max(3.5, Math.min(11, camDist + e.deltaY * 0.004)); }, { passive: false });
+      window.addEventListener("resize", () => {
+        if (!box.clientWidth) return;
+        camera.aspect = box.clientWidth / box.clientHeight; camera.updateProjectionMatrix();
+        renderer.setSize(box.clientWidth, box.clientHeight);
+      });
+      animate3D();
+    }
+
+    function build3DModel(mode) {
+      activeModel = mode; interactables = [];
+      while (rootGroup.children.length) rootGroup.remove(rootGroup.children[0]);
+      rootGroup.add(new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.16, 2.8), new THREE.MeshStandardMaterial({ color: mode === "pcb" ? 0x065f46 : 0x1e3a8a, roughness: 0.45, metalness: 0.2 })));
+      const addPart = (k, m) => { m.userData.partKey = k; rootGroup.add(m); interactables.push(m); };
+
+      if (mode === "pcb") {
+        const mcu = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.24, 1.3), new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.4 }));
+        mcu.position.set(-0.7, 0.2, 0); addPart("mcu", mcu);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.55, 20), new THREE.MeshStandardMaterial({ color: 0x2563eb }));
+        cap.position.set(0.65, 0.35, -0.65); addPart("cap", cap);
+        const res = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.75, 16), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
+        res.rotation.z = Math.PI / 2; res.position.set(0.8, 0.2, 0.2); addPart("res", res);
+        const led = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: powerOn ? 1.25 : 0 }));
+        led.position.set(1.4, 0.26, 0.65); led.userData.isLed = true; addPart("led", led);
+      } else {
+        const xfmr = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.9, 1.0), new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.35 }));
+        xfmr.position.set(-1.1, 0.52, 0); addPart("xfmr", xfmr);
+        const reg = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.36, 0.35), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6 }));
+        reg.position.set(0.35, 0.26, -0.3); addPart("reg", reg);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.65, 20), new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
+        cap.position.set(0.35, 0.4, 0.55); addPart("cap", cap);
+        const led = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: powerOn ? 1.25 : 0 }));
+        led.position.set(1.45, 0.26, 0); led.userData.isLed = true; addPart("led", led);
+      }
+
+      const defs = PARTS_INFO[mode], keys = Object.keys(defs);
+      document.getElementById("part-buttons").innerHTML = keys.map(k =>
+        `<button onclick="selectPart('${k}')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-cyan-500/20 text-cyan-200 border border-slate-700 font-mono text-[11px] cursor-pointer">${defs[k].name}</button>`
+      ).join("");
+      selectPart(keys[0]);
+    }
+
+    function selectPart(k) {
+      const info = PARTS_INFO[activeModel]?.[k];
+      if (!info) return;
+      document.getElementById("inspector-title").textContent = info.name;
+      document.getElementById("inspector-desc").textContent = info.desc;
+      document.getElementById("inspector-specs").innerHTML = info.specs.map(s => `<div>${s}</div>`).join("");
+    }
+
+    function handle3DTap(cx, cy) {
+      const rect = renderer.domElement.getBoundingClientRect();
+      const ptr = new THREE.Vector2(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1);
+      const rc = new THREE.Raycaster(); rc.setFromCamera(ptr, camera);
+      const hits = rc.intersectObjects(interactables, false);
+      if (hits.length && hits[0].object.userData.partKey) selectPart(hits[0].object.userData.partKey);
+    }
+
+    function set3DModel(mode) {
+      const p = document.getElementById("btn-3d-pcb"), s = document.getElementById("btn-3d-psu");
+      const active = "px-3.5 py-2 rounded-lg bg-cyan-400 text-navy-950 text-xs font-extrabold transition cursor-pointer";
+      const idle = "px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition cursor-pointer";
+      p.className = mode === "pcb" ? active : idle;
+      s.className = mode === "psu" ? active : idle;
+      build3DModel(mode);
+    }
+
+    function toggle3DPower() {
+      powerOn = !powerOn;
+      document.getElementById("btn-3d-power").textContent = powerOn ? "POWER: ON" : "POWER: OFF";
+      document.getElementById("inspector-badge").textContent = powerOn ? "ACTIVE" : "OFFLINE";
+      interactables.forEach(o => { if (o.userData.isLed && o.material) o.material.emissiveIntensity = powerOn ? 1.25 : 0; });
+    }
+
+    function reset3DCamera() { rotX = 0.55; rotY = -0.55; camDist = 6.2; }
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      if (!renderer) return;
+      if (!dragging && powerOn) rotY += 0.004;
+      camera.position.set(camDist * Math.cos(rotX) * Math.sin(rotY), camDist * Math.sin(rotX), camDist * Math.cos(rotX) * Math.cos(rotY));
+      camera.lookAt(0, 0.1, 0);
+      renderer.render(scene, camera);
+    }
+
+    calcElectronics(); calcTimer(); filterNotices("all");
+    document.addEventListener("DOMContentLoaded", () => { init3DLab(); syncLiveCirculars(); });
   </script>
 </body>
 </html>
